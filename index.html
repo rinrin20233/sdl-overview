@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自主实验室（Self-Driving Laboratory）全景解析报告</title>
+<style>
+  :root {
+    --primary: #1E3A5F;
+    --secondary: #3B6E8C;
+    --accent: #E74F35;
+    --bg-page: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-tint: #F1F5F9;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --border: #E2E8F0;
+    --link: #1D4ED8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.7;
+    font-size: 15.5px;
+  }
+
+  /* Layout Wrapper */
+  .layout {
+    display: flex;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    gap: 32px;
+  }
+
+  /* Sticky Sidebar TOC */
+  .sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+
+  .sidebar-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .toc-list {
+    list-style: none;
+  }
+
+  .toc-list li {
+    margin-bottom: 6px;
+  }
+
+  .toc-h1 {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14px;
+    margin-top: 12px;
+    display: block;
+    text-decoration: none;
+  }
+
+  .toc-h2 {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding-left: 14px;
+    display: block;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .toc-h1:hover, .toc-h2:hover {
+    color: var(--accent);
+  }
+
+  /* Main Content */
+  .main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, #1E3A5F 0%, #2B547E 100%);
+    color: #FFFFFF;
+    padding: 40px 44px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 25px -5px rgba(30, 58, 95, 0.25);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #93C5FD;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    color: #E2E8F0;
+    font-size: 15.5px;
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+
+  h2.sec-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  h3.sub-title {
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-top: 26px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3.sub-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  h4.group-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--bg-tint);
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 14px;
+  }
+
+  p {
+    margin-bottom: 14px;
+  }
+
+  /* DMTA Grid */
+  .dmta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .dmta-item {
+    background: var(--bg-tint);
+    border-left: 4px solid var(--secondary);
+    padding: 16px 18px;
+    border-radius: 8px;
+  }
+
+  .dmta-item strong {
+    display: block;
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .dmta-item span {
+    font-size: 14px;
+    color: var(--text-main);
+  }
+
+  /* Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14.5px;
+  }
+
+  th {
+    background: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 12px 16px;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  tr:nth-child(even) td {
+    background: var(--bg-tint);
+  }
+
+  td:first-child {
+    font-weight: 700;
+    color: var(--primary);
+    width: 18%;
+  }
+
+  /* Bullet Lists */
+  ul.styled-list {
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+
+  ul.styled-list li {
+    margin-bottom: 10px;
+  }
+
+  ul.styled-list li strong {
+    color: var(--primary);
+  }
+
+  /* Callout */
+  .callout {
+    background: #F0F6FC;
+    border-left: 4px solid var(--secondary);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 18px 0 24px 0;
+    font-size: 14.5px;
+  }
+
+  .callout strong {
+    color: var(--primary);
+  }
+
+  /* Filter Bar for Organizations */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: var(--bg-tint);
+    border-radius: 10px;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 6px;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text-main);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--secondary);
+    color: var(--primary);
+  }
+
+  .filter-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+  }
+
+  /* Organization Card */
+  .org-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    background: #FFFFFF;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .org-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    border-color: #CBD5E1;
+  }
+
+  .org-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .org-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .org-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--bg-tint);
+    color: var(--secondary);
+  }
+
+  .org-desc {
+    font-size: 14.5px;
+    color: var(--text-main);
+    margin-bottom: 10px;
+  }
+
+  .org-status {
+    background: #FFF7ED;
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .org-status-label {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .org-status-text {
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .org-videos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 13.5px;
+  }
+
+  .video-label {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .video-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--link);
+    background: #EFF6FF;
+    padding: 4px 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+
+  .video-link:hover {
+    background: #DBEAFE;
+    text-decoration: underline;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 16px 0 32px 0;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      position: static;
+      height: auto;
+    }
+    .section-card {
+      padding: 22px 20px;
+    }
+    .hero {
+      padding: 28px 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- Sticky Navigation TOC -->
+  <aside class="sidebar">
+    <div class="sidebar-title">目录导航</div>
+    <ul class="toc-list">
+      <li><a class="toc-h1" href="#sec1">一、 核心概念与运行机制</a></li>
+      <li><a class="toc-h2" href="#sec1-1">1.1 什么是自主实验室（SDL）</a></li>
+      <li><a class="toc-h2" href="#sec1-2">1.2 核心运行机制：DMTA 闭环</a></li>
+      <li><a class="toc-h2" href="#sec1-3">1.3 自主实验室 vs. 传统自动化</a></li>
+      <li><a class="toc-h2" href="#sec1-4">1.4 典型应用与前沿趋势</a></li>
+
+      <li><a class="toc-h1" href="#sec2">二、 发展历史与关键节点</a></li>
+      <li><a class="toc-h2" href="#sec2-1">2.1 思想萌芽与早期原型（1970s–2009）</a></li>
+      <li><a class="toc-h2" href="#sec2-2">2.2 SDL 概念正式诞生（2018–2020）</a></li>
+      <li><a class="toc-h2" href="#sec2-3">2.3 大模型与具身智能爆发期（2023–至今）</a></li>
+
+      <li><a class="toc-h1" href="#sec3">三、 全球机构与企业全景图</a></li>
+      <li><a class="toc-h2" href="#sec3-1">3.1 高校与科研机构（国内/国外）</a></li>
+      <li><a class="toc-h2" href="#sec3-2">3.2 大厂：AI 巨头与跨国药企</a></li>
+      <li><a class="toc-h2" href="#sec3-3">3.3 垂直领域初创公司（国内/国外）</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main">
+    <header class="hero">
+      <div class="hero-tag">AI FOR SCIENCE · 科研范式变革全景调研</div>
+      <h1>自主实验室（Self-Driving Laboratory）全景解析</h1>
+      <p>核心运行机制、历史演进脉络、全球产学研生态格局与代表性实拍影像索引</p>
+    </header>
+
+    <!-- Section 1 -->
+    <section class="section-card" id="sec1">
+      <h2 class="sec-title">一、 自主实验室核心概念与运行机制</h2>
+
+      <h3 class="sub-title" id="sec1-1">1.1 什么是自主实验室（SDL）</h3>
+      <p><strong>自主实验室</strong>（Self-Driving Laboratory，简称 <strong>SDL</strong>，也称<strong>自动驾驶实验室</strong>或<strong>闭环智能实验室</strong>）是一种将<strong>人工智能（AI）决策</strong>与<strong>自动化实验硬件</strong>深度融合的新型科研范式。它通过机器在无人干预或极少人工介入的情况下，自主完成“提出假设 → 设计实验 → 物理执行 → 数据采集与分析 → 迭代优化”的全流程科学探索。</p>
+
+      <h3 class="sub-title" id="sec1-2">1.2 核心运行机制：DMTA 闭环</h3>
+      <p>传统科研高度依赖研究人员的直觉与手动试错，周期长且通量受限。自主实验室则围绕 <strong>DMTA（Design-Make-Test-Analyze，设计-制备-测试-分析）</strong> 循环构建起物理与数字双向耦合的闭环系统：</p>
+
+      <div class="dmta-grid">
+        <div class="dmta-item">
+          <strong>1. 设计（Design）—— AI“大脑”规划</strong>
+          <span>智能体结合文献知识库与历史实验数据生成科学假设，并利用贝叶斯优化（Bayesian Optimization）、主动学习（Active Learning）或强化学习算法，在庞大的参数空间中计算出信息增益最高、最值得测试的下一组实验配方或条件。</span>
+        </div>
+        <div class="dmta-item">
+          <strong>2. 制备（Make）—— 机器人“双手”执行</strong>
+          <span>调度系统将抽象的实验方案编译为机器指令，驱动液体处理工作站、移动机械臂、自动合成仪等硬件完成试剂配比、反应控制与样品转移。</span>
+        </div>
+        <div class="dmta-item">
+          <strong>3. 测试（Test）—— 自动化“感官”表征</strong>
+          <span>样品被自动送入在线光谱仪、色谱仪、高通量显微镜或测序仪等表征设备，实时采集多模态物理、化学或生物学指标。</span>
+        </div>
+        <div class="dmta-item">
+          <strong>4. 分析（Analyze）—— 数据回流与模型更新</strong>
+          <span>标准化后的实验结果直接回传至数据库，AI 自动评估结果与预期的偏差、更新代理模型（Surrogate Model），并立即启动下一轮“设计”，实现 24/7 全天候无人值守迭代。</span>
+        </div>
+      </div>
+
+      <h3 class="sub-title" id="sec1-3">1.3 自主实验室 vs. 传统自动化实验室</h3>
+      <p>自主实验室并非简单的“机器人替代人工”，两者的核心差异在于是否具备自主认知与动态决策能力：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>传统高通量自动化实验室</th>
+              <th>自主实验室（SDL）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>核心驱动</td>
+              <td>预设的固定脚本（Hard-coded SOP）</td>
+              <td>AI 算法与科学智能体（Dynamic AI）</td>
+            </tr>
+            <tr>
+              <td>实验逻辑</td>
+              <td>穷举式筛选（高通量、但大量实验无效）</td>
+              <td>主动学习与贝叶斯寻优（精准探索高价值区域）</td>
+            </tr>
+            <tr>
+              <td>反馈机制</td>
+              <td>开环执行，实验结束后由人工分析并修改方案</td>
+              <td>实时闭环，单次实验结果立即决定下一次实验参数</td>
+            </tr>
+            <tr>
+              <td>角色定位</td>
+              <td>人类科研人员的“执行工具”</td>
+              <td>具备假设生成与试错能力的“AI 科研合伙人”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-title" id="sec1-4">1.4 典型应用领域与前沿演进趋势</h3>
+      <ul class="styled-list">
+        <li><strong>新材料与化学合成：</strong>自主发现有机光伏材料、固态电解质、金属有机框架（MOFs）及高效催化剂，将原本需要数年的材料筛选压缩至数周（如利物浦大学的自主移动机器人化学家、多伦多大学加速联盟的 SDL 平台）。</li>
+        <li><strong>生命科学与药物研发：</strong>在单细胞/空间多组学样本制备、合成生物学菌株改造、高通量药物筛选中，结合具身智能机器人与多智能体编排实现复杂湿实验的端到端自动化。</li>
+        <li><strong>前沿演进方向：</strong>当前正从“单一固定工作站”向<strong>具身智能（Embodied AI）移动机器人</strong>、<strong>大语言模型（LLM）驱动的科学智能体（Science Agents）</strong>以及<strong>云端分布式异构实验室网络</strong>演进，使跨学科、多设备的复杂科研任务实现真正的端到端自主化。</li>
+      </ul>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section-card" id="sec2">
+      <h2 class="sec-title">二、 自主实验室的发展历史与关键节点</h2>
+      <p><strong>自主实验室（Self-Driving Laboratory, SDL）</strong>这一明确术语在学术界正式提出并流行起来是在 <strong>2018 年左右</strong>，但其背后的科学思想和早期原型可以追溯到更早的几个关键历史节点：</p>
+
+      <h3 class="sub-title" id="sec2-1">2.1 思想萌芽与早期原型（1970s – 2009）</h3>
+      <ul class="styled-list">
+        <li><strong>1970–1980 年代（实验室自动化起步）：</strong>计算机控制的分析仪器和早期机械臂（如 Zymark 公司的实验室机器人）出现，开启了以固定脚本执行重复操作的高通量筛选时代，但此时尚未具备自主决策能力。</li>
+        <li><strong>2009 年（“机器人科学家”里程碑）：</strong>英国阿伯里斯特威斯大学（Aberystwyth University）的 Ross King 团队在 <em>Science</em> 杂志发表了著名的 <strong>“Adam”</strong> 系统。它能够自主提出酵母基因功能假设、设计实验、操作硬件执行并验证结果，被公认为世界上第一个真正实现科学发现闭环的<strong>“机器人科学家（Robot Scientist）”</strong>，也是自主实验室的直接前身。</li>
+      </ul>
+
+      <h3 class="sub-title" id="sec2-2">2.2 “Self-Driving Laboratory” 概念正式诞生（2018 – 2020）</h3>
+      <ul class="styled-list">
+        <li><strong>2018 年（术语确立与系统化）：</strong>多伦多大学 <strong>Alán Aspuru-Guzik</strong> 教授团队（以及哈佛大学清洁能源项目等联合研究者）在材料与化学发现领域正式推广了 <strong>“Self-Driving Laboratory (SDL)”</strong> 这一概念（例如 2018 年发表的 <em>ChemOS</em> 操作系统与相关综述文章），类比“自动驾驶汽车（Self-Driving Car）”，系统阐述了如何用贝叶斯优化与机器学习驱动自动化合成平台实现材料逆向设计。</li>
+        <li><strong>2020 年（标志性突破出圈）：</strong>利物浦大学 <strong>Andrew Cooper</strong> 团队在 <em>Nature</em> 发表了自主移动机器人化学家（Autonomous Mobile Robot Chemist），一台人形尺寸的移动机器人在 8 天内自主完成了 688 次光催化制氢实验，将“自主实验室”推向全球科研视野的中心。</li>
+      </ul>
+
+      <h3 class="sub-title" id="sec2-3">2.3 大模型与具身智能驱动的爆发期（2023 – 至今）</h3>
+      <ul class="styled-list">
+        <li><strong>2023 年底：</strong>卡内基梅隆大学团队在 <em>Nature</em> 发表 <strong>Coscientist</strong>，首次将大语言模型（GPT-4）作为“大脑”接入真实化学实验硬件，实现了通过自然语言理解文献并自主规划复杂有机合成反应。</li>
+        <li><strong>2024 – 2026 年：</strong>伴随多模态大模型、具身智能（Embodied AI）与科学智能体（Science Agents）的成熟，自主实验室从单一封闭的化学/材料工作站，迅速向生命科学、单细胞与空间多组学自动化制备、跨机构云端实验室网络演进，正式进入规模化落地阶段。</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section-card" id="sec3">
+      <h2 class="sec-title">三、 全球自主实验室代表性机构与企业全景图</h2>
+
+      <div class="callout">
+        <strong>行业生态分工洞察：</strong>当前自主实验室领域已形成清晰的上下游协同格局——高校与垂直自动化企业负责打造<strong>“躯干与感官”</strong>（高通量自动化工站、移动机器人、仪器控制总线与标准化硬件接口）；而 OpenAI、Anthropic、DeepMind 等通用大模型巨头则专攻<strong>“前额叶皮层”</strong>（跨学科文献理解、实验方案规划与多轮假设推理），两者通过标准化硬件接口协议实现“干湿闭环”合流。
+      </div>
+
+      <!-- Interactive Category Filter -->
+      <div class="filter-bar">
+        <span class="filter-label">快速筛选：</span>
+        <button class="filter-btn active" onclick="filterOrgs('all', this)">全部机构 (26)</button>
+        <button class="filter-btn" onclick="filterOrgs('univ', this)">高校与科研机构 (7)</button>
+        <button class="filter-btn" onclick="filterOrgs('big', this)">AI 巨头与跨国药企 (8)</button>
+        <button class="filter-btn" onclick="filterOrgs('startup', this)">垂直初创公司 (11)</button>
+        <button class="filter-btn" onclick="filterOrgs('cn', this)">仅看国内 (10)</button>
+        <button class="filter-btn" onclick="filterOrgs('intl', this)">仅看国外 (16)</button>
+      </div>
+
+      <!-- 3.1 Universities -->
+      <div class="category-block" data-cat="univ">
+        <h3 class="sub-title" id="sec3-1">3.1 高校与科研机构（国内 / 国外）</h3>
+
+        <h4 class="group-title" data-region="cn">一、 国内高校与科研院所</h4>
+
+        <div class="org-card" data-cat="univ" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">中国科学技术大学（机器化学家平台 —— 小来 / 小临）</div>
+            <span class="org-badge">国内高校 · 化学材料</span>
+          </div>
+          <div class="org-desc">由罗毅、江俊教授团队研发，集成移动机器人、智能工作站与科学大数据大脑，能够阅读文献、提出假设并自动合成高熵催化剂及火星陨石制氧催化剂。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内自主实验室的“国家队头号标杆”，做出过全球首个能用火星陨石自动炼出制氧催化剂的“机器化学家”。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=wypJ3YNVrfA" target="_blank" rel="noopener">▶ 我国科研团队创制火星产氧电催化剂（机器化学家“小来”全流程配药实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="univ" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">上海人工智能实验室（Shanghai AI Lab）</div>
+            <span class="org-badge">国内科研机构 · 底层架构</span>
+          </div>
+          <div class="org-desc">发布实验室自动设计系统（LabBuilder）与多模态科学大模型，联合研发从 2D 视觉到双臂机器人专家操作的代码生成与自动化实验操作流水线（RoboTwin）。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内科学智能底层架构的“总设计师”，不仅教 AI 做实验，还在教 AI 自动设计和驱动双臂实验机器人。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=rfvhpu-YIjk" target="_blank" rel="noopener">▶ RoboTwin 双臂机器人真实实验室操作流水线实拍演示</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="univ" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">中国科学院（自动化研究所 / 深圳先进技术研究院）</div>
+            <span class="org-badge">国内科研机构 · 具身智能与合成生物</span>
+          </div>
+          <div class="org-desc">自动化所侧重实验室具身智能灵巧操作与多智能体调度；深圳先进院建成全球领先的合成生物研究重大科技基础设施（生物铸造厂），实现菌株设计到发酵测试全闭环。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">分别代表了国内在“灵巧科研机器人”和“超大规模无人生物工厂”上的顶级硬实力。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=B19yI0vFySU" target="_blank" rel="noopener">▶ 未来实验室合成生物：深圳合成生物大设施全自动流水线实拍</a>
+          </div>
+        </div>
+
+        <h4 class="group-title" data-region="intl">二、 国外顶尖高校与国家实验室</h4>
+
+        <div class="org-card" data-cat="univ" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">多伦多大学加速联盟（Acceleration Consortium, 加拿大）</div>
+            <span class="org-badge">国外高校 · 概念发源地</span>
+          </div>
+          <div class="org-desc">由“自主实验室”概念提出者 Alán Aspuru-Guzik 领衔，开发 ChemOS 操作系统与材料加速平台（MAPs），致力于将新材料研发周期从 20 年压缩至 1 年。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">自主实验室概念的“祖师爷”与全球学术大本营，相当于该领域的“黄埔军校”。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=vasMz8YQ4HY" target="_blank" rel="noopener">▶ Autonomous Liquid Handling Self-Driving Lab（多伦多大学 SDL 4 机械臂配液与酶标仪闭环实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="univ" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">劳伦斯伯克利国家实验室（LBNL — A-Lab &amp; EcoBOT, 美国）</div>
+            <span class="org-badge">美国国家实验室 · 无机材料与生物</span>
+          </div>
+          <div class="org-desc">依托美国能源部，构建了无机固态材料自主合成实验室 <strong>A-Lab</strong>（17 天内自主合成 41 种全新无机晶体材料），并进一步推出标准化植物-微生物闭环自主实验室 <strong>EcoBOT</strong>。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">全球国家级“无人科研重器”的代表，横跨无机新材料与生物能源自动化发现的双料冠军。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=CbG-szDDvCo" target="_blank" rel="noopener">▶ Lab Tour: DOE's Autonomous Lab for Materials Discovery（A-Lab 实验室内部全实拍巡礼）</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=RLO4sfK37w4" target="_blank" rel="noopener">▶ Robots and AI hunt for new materials at A-Lab（官方实拍短片）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="univ" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">利物浦大学材料创新工场（University of Liverpool — MIF, 英国）</div>
+            <span class="org-badge">英国高校 · 移动机器人化学家</span>
+          </div>
+          <div class="org-desc">Andrew Cooper 团队研发出全球首个能在人类常规实验室中自主导航、避障并操作标准仪器的移动机器人化学家（8 天完成 688 次光催化制氢实验）。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">“移动机器科学家”的开山鼻祖，是它让全世界第一次直观看到机器人像真人一样满实验室跑着做实验。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=dRT3tepdMyI" target="_blank" rel="noopener">▶ Your new lab partner: A mobile robot chemist（Nature 官方实验室实拍纪实）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="univ" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">卡内基梅隆大学（CMU — Coscientist 与 Cloud Lab, 美国）</div>
+            <span class="org-badge">美国高校 · LLM 控硬件与云实验室</span>
+          </div>
+          <div class="org-desc">研发出首个由大语言模型（GPT-4）驱动真实化学硬件完成复杂交叉偶联反应的 <strong>Coscientist</strong>，并运营向全球科研人员开放远程编程调用的 <strong>CMU Cloud Lab</strong>。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">最早让大模型长出“双手”直接控制真实化学仪器的先锋，也是高校远程“云做实验”的标杆。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=At8-brZTCMM" target="_blank" rel="noopener">▶ CMU Cloud Lab - Democratizing the Discovery Process（CMU 云端实验室内部实拍）</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=xXg5hcKW44E" target="_blank" rel="noopener">▶ Artificially Intelligent Coscientist Automates Scientific Discovery（机械臂执行化学实验实拍）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Big Tech & Big Pharma -->
+      <div class="category-block" data-cat="big">
+        <h3 class="sub-title" id="sec3-2">3.2 大厂：AI 科技巨头与跨国创新药企（国内 / 国外）</h3>
+
+        <h4 class="group-title" data-region="cn">一、 国内科技大厂与医药巨头</h4>
+
+        <div class="org-card" data-cat="big" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">字节跳动（Seed 团队 AI for Science / 拆分出的 Anew Labs）</div>
+            <span class="org-badge">国内 AI 大厂 · 干湿闭环</span>
+          </div>
+          <div class="org-desc">字节内部 Seed 实验室长期重兵投入 AI for Science 与分子/蛋白质生成；2026 年字节进一步将其 AI 制药与干湿实验验证团队拆分成立独立实体 <strong>Anew Labs（新生实验室）</strong>，强化实验闭环落地。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内互联网大模型巨头里“离真实湿实验和制药闭环最近”的玩家。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://eu.36kr.com/zh/p/4022968162195079" target="_blank" rel="noopener">▶ 字节跳动 AI for Science 与 Anew Labs 干湿闭环布局解析</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">阿里达摩院 / 华为云（盘古科学计算大模型）</div>
+            <span class="org-badge">国内科技巨头 · 算力与模型底座</span>
+          </div>
+          <div class="org-desc">阿里依托通义科学大模型与云端算力联合高校共建智能化科研实验底座；华为云以盘古药物分子、气象及材料大模型为“大脑”，结合自动化实验设备推进新材料与新药筛选闭环。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内科学智能的“云算力与大模型基建双雄”，负责为下游自动化实验室提供澎湃的推理与仿真算力。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.huaweicloud.com/cloudplus/seventeenthphase/detail08.html" target="_blank" rel="noopener">▶ 华为云《盘古药物分子大模型赋能全流程自动化研发》技术演示</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">恒瑞医药 / 药明康德（国内药企与 CXO 巨头）</div>
+            <span class="org-badge">国内医药巨头 · 工业级高通量</span>
+          </div>
+          <div class="org-desc">药明康德在多地建成高度自动化的化学合成与高通量筛选机器人平台（如自动化 DMPK/ADME 平台与自动合成工作站），恒瑞等头部创新药企则在临床前筛选环节引入 AI 分子设计与自动化测试闭环。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内医药工业界自动化通量最高的“超级实验流水线”，把海量人工试错升级为了标准化机器矩阵。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://dmpkservice.wuxiapptec.com/cn/videos/547-id/" target="_blank" rel="noopener">▶ 药明康德 DMPK 体外 ADME 自动化机器人实验室实拍</a>
+          </div>
+        </div>
+
+        <h4 class="group-title" data-region="intl">二、 国外 AI 科技大厂与大型跨国药企</h4>
+
+        <div class="org-card" data-cat="big" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">OpenAI（美国 AI 巨头）</div>
+            <span class="org-badge">国外 AI 大厂 · 科学智能体</span>
+          </div>
+          <div class="org-desc">组建专门的 Science 团队，联合 Ginkgo Bioworks 等自动化云实验室开展“无人类科学干预”的真实湿实验闭环（GPT-5 自主迭代 36,000 个反应配方，将无细胞蛋白质合成成本降低 40%）。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">自主实验室“最强大脑”的军火商——自己不养重资产机械臂，但它的前沿模型能直接接入云端实验室开最优实验处方。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=ql4LM8hNOA4" target="_blank" rel="noopener">▶ GPT-5 Ran an Autonomous Lab and Cut Protein Synthesis Cost 40%（OpenAI × Ginkgo 自动化湿实验闭环实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Anthropic（美国 AI 巨头）</div>
+            <span class="org-badge">国外 AI 大厂 · 内部湿实验室与 MHS</span>
+          </div>
+          <div class="org-desc">2026 年在内部组建生命科学研究组与实体湿实验室，并联合 HHMI Janelia 推出 <strong>Model Hardware Standard (MHS)</strong>，让 Claude 智能体直接操控机械臂、显微镜等物理实验设备。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">大模型厂里最硬核的“干湿闭环实干派”——不仅出智能体底座，还真金白银在内部建生物实验室并制定 AI 操控物理仪器的标准。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=UxJZrCFzTHY" target="_blank" rel="noopener">▶ Model Hardware Standard: AI operating physical equipment（Anthropic 官方演示 Claude 操控真实机械臂与显微镜）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Google DeepMind（英国/美国 AI 巨头）</div>
+            <span class="org-badge">国外 AI 大厂 · 计算预测与发现</span>
+          </div>
+          <div class="org-desc">通过 GNoME 预测数百万种稳定新晶体结构并直接接入 LBNL 的 A-Lab 完成全自动合成验证，同时推出 <strong>AlphaFold 3</strong> 与科研助手 <strong>AI Co-scientist</strong>，全面打通计算预测与湿实验验证。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">AI for Science 领域的“诺奖级开山大厂”，用计算预测给全世界的自主实验室指明挖掘宝藏的地图。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=b75oEB8kRRU" target="_blank" rel="noopener">▶ The Robot Lab Testing AI’s New Crystals（DeepMind GNoME × Berkeley A-Lab 机器人合成验证实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Genentech 基因泰克 / 罗氏集团（跨国创新药企）</div>
+            <span class="org-badge">跨国药企 · Lab-in-the-Loop</span>
+          </div>
+          <div class="org-desc">在计算生物学家 Aviv Regev 领导下，联合 NVIDIA 打造 <strong>Lab-in-the-Loop</strong> 架构，将高通量单细胞扰动测序（Perturb-seq）与生成式抗体设计闭环耦合，已实现 EGFR、HER2 等临床靶点抗体的自主多轮亲和力优化。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">全球大药企里把“单细胞大数据 + 生成式 AI + 湿实验闭环”玩得最透彻的头号标杆。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=-Ijg2g8AsjE" target="_blank" rel="noopener">▶ Genentech and NVIDIA Revolutionize Drug Discovery with Generative AI and Lab in the Loop</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="big" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Eli Lilly 礼来 / AstraZeneca 阿斯利康（跨国创新药企）</div>
+            <span class="org-badge">跨国药企 · 自动化药物研发</span>
+          </div>
+          <div class="org-desc">礼来早期建成集成超百台仪器的机器人实验室 <strong>Life Sciences Studio</strong>（后战略转型为联手 NVIDIA 打造轻资产 AI 超算与自动化生态）；阿斯利康在瑞典建成的 <strong>iLab</strong> 将 AI 分子设计与微流控自动合成、ADME 理化测试串联成闭环。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">传统制药巨头自动化转型的“双子星”，用闭环机器把临床前候选分子的迭代周期从数周压到几天。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=CVd57SkRtRM" target="_blank" rel="noopener">▶ Eli Lilly Cloud Lab / Life Sciences Studio（礼来全自动机器人实验室内部实拍）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.3 Startups -->
+      <div class="category-block" data-cat="startup">
+        <h3 class="sub-title" id="sec3-3">3.3 垂直领域初创公司（国内 / 国外）</h3>
+
+        <h4 class="group-title" data-region="cn">一、 国内代表性初创公司</h4>
+
+        <div class="org-card" data-cat="startup" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">晶泰科技（XtalPi）</div>
+            <span class="org-badge">国内初创 · AI+机器人集群</span>
+          </div>
+          <div class="org-desc">以“量子物理 + AI + 机器人”为核心，在深圳、上海规模化部署数百台 ABB GoFa 协作机器人与可灵活组合的智能自主实验工站集群，服务于新药研发与新材料高通量合成。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内“AI+机器人做实验”商业化落地的头号上市玩家，把实验室做成了 24 小时连轴转的智能化“实验工厂”。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=QqkAZ_gZDhU" target="_blank" rel="noopener">▶ Unlocking new possibilities in lab automation with ABB Robots at XtalPi（晶泰科技百台机械臂实验集群实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">深势科技（DP Technology）</div>
+            <span class="org-badge">国内初创 · 科学智能基础设施</span>
+          </div>
+          <div class="org-desc">打造玻尔（Bohrium）科研空间平台与科学智能体底座，打通微观尺度第一性原理模拟与宏观测控实验闭环，并落地固态电解质等智能研发大装置。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">国内科学智能“操作系统与底座”的领军独角兽，擅长把底层物理模拟算力和自动化实验拧成一股绳。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=tl3OYg_FFV4" target="_blank" rel="noopener">▶ What is "AI for Science"? — DP Technology（深势科技计算模拟与自动化实验平台演示）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">镁伽科技（MegaRobo）</div>
+            <span class="org-badge">国内初创 · 生命科学自动化</span>
+          </div>
+          <div class="org-desc">专注于生命科学机器人与自动化基础设施，打造“镁伽鲲鹏实验室（Megalaxy Lab）”及面向智慧生物实验室的多智能体操作系统，并推出开放蛋白设计湿实验验证平台。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">生命科学领域的“黑灯实验室大基建商”，专门帮药企和科研机构搭建无人化生物数据工厂。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=wXEhhzOO6tQ" target="_blank" rel="noopener">▶ MegaRobo Robot Labs Run by AI（镁伽自动化机器人生物实验室实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="cn">
+          <div class="org-header">
+            <div class="org-name">英矽智能（Insilico Medicine）</div>
+            <span class="org-badge">国内初创 · 干湿闭环制药</span>
+          </div>
+          <div class="org-desc">从生成式 AI 制药出发，在苏州建成全自动智能化机器人实验室 <strong>Life Star</strong>，利用 AGV 自主导引车串联细胞培养、高内涵成像、二代测序与靶点验证，实现端到端“干湿闭环”。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">全球 AI 制药“干湿闭环”跑得最快的独角兽之一，用自家机器人实验室硬生生把新药临床前研发周期砍掉了一大半。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=r54vyt8BZys" target="_blank" rel="noopener">▶ Quick Tour of Insilico Medicine's AI-Powered Autonomous Robotics Lab（苏州第六代 Life Star 机器人实验室实拍巡礼）</a>
+          </div>
+        </div>
+
+        <h4 class="group-title" data-region="intl">二、 国外代表性初创公司</h4>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Emerald Cloud Lab（ECL，美国）</div>
+            <span class="org-badge">国外初创 · 商业化云端实验室</span>
+          </div>
+          <div class="org-desc">全球商业化云端实验室先驱（并成为 CMU 学术云实验室的技术底座），在奥斯汀建成占地 10.5 万平方英尺的中央自动化设施，集成超 200 种湿实验仪器，科研人员只需写代码即可远程指挥机器人完成全套实验。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">全球科学界的“AWS（亚马逊云）”，让做实验像点外卖和租云服务器一样不需要自己建实验室。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=b9YTmgGkj8Y" target="_blank" rel="noopener">▶ Austin lab transforms biotech with remote-controlled research（ECL 奥斯汀自动化云实验室内部实拍）</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=mZr0781wqUY" target="_blank" rel="noopener">▶ Tech Demo: An Automated Cloud Lab in Action（云端代码控制实体机器人实拍演示）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Ginkgo Bioworks（美国）</div>
+            <span class="org-badge">国外初创 · 合成生物铸造厂</span>
+          </div>
+          <div class="org-desc">合成生物学龙头企业，通过大规模自动化生物铸造厂（Foundry）与云端自主实验平台 <strong>Nebula</strong>，将基因编辑、菌株发酵与高通量筛选变成标准化工业流水线（也是 OpenAI 开展自主生物湿实验的核心合作伙伴）。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">全球合成生物学“超级代工厂”的霸主，靠自动化机器人集群把改写微生物基因变成了流水线生意。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=Si4g2sWyVRs" target="_blank" rel="noopener">▶ Introducing the Autonomous Lab（Ginkgo 自主实验室 Nebula 机械臂集群实拍）</a>
+            <a class="video-link" href="https://www.youtube.com/watch?v=fZjrpJVFrx0" target="_blank" rel="noopener">▶ The Autonomous Lab（Ginkgo 机器人流水线日常运行实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Lila Sciences（美国）</div>
+            <span class="org-badge">国外初创 · 科学超级智能</span>
+          </div>
+          <div class="org-desc">由 Flagship Pioneering 孵化并获亚马逊、NVIDIA 等重金投资，自建跨越生命科学、化学和材料科学的<strong>全自主实体实验室集群（AI Science Factory）</strong>，致力于构建“科学超级智能”。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">当下融资体量最惊人的“科学超级智能”独角兽，把自主实验室做成了连亚马逊都要重金下单的基础设施。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=Y39uub4n0LA" target="_blank" rel="noopener">▶ How Lila Sciences’ AI and Automated Labs Help Scientists Discover New Medicines Faster（NVIDIA 官方发布的 Lila 自动化湿实验室实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Periodic Labs（美国）</div>
+            <span class="org-badge">国外初创 · 物理世界强化学习</span>
+          </div>
+          <div class="org-desc">由前 OpenAI 研究员 Liam Fedus 与前 DeepMind 材料科学家 Ekin Dogus Cubuk 联合创立（获 a16z、NVIDIA、贝索斯等 3 亿美元种子轮投资），通过机器人粉末合成、高温炉烧结与 XRD 表征生产线，每天产生海量包含“失败实验结果”的一手物理数据来训练科学大模型。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">硅谷最受瞩目的“物理世界强化学习”新贵，直接把真实物理材料实验室当成训练科学超智能的强化学习环境。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=kl73lToajsc" target="_blank" rel="noopener">▶ AI-Powered Labs and the Future of Materials Discovery | Periodic Labs（含自动粉末合成与实验室系统演示）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">FutureHouse / Edison Scientific（美国）</div>
+            <span class="org-badge">国外初创 · AI 科学家智能体</span>
+          </div>
+          <div class="org-desc">由前谷歌 CEO 埃里克·施密特支持创立，总部配有专属自动化湿实验室，其研发的科研智能体 <strong>Robin</strong> 与 <strong>Kosmos</strong> 自主阅读文献、写代码分析并指导湿实验验证，成功发现治疗干性黄斑变性的新疗法（发表于 <em>Nature</em>），并分拆出商业公司 <strong>Edison Scientific</strong>。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">学术界与创业圈公认的“AI 科学家”探路先锋，真正验证了智能体能在几个月内独立完成从读文献到发顶刊的全闭环。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=XhKbq8Jzp0U" target="_blank" rel="noopener">▶ Inside the Lab Where AI Runs the Experiments（Abundance Institute 深入 FutureHouse 实验室内部实拍巡礼）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Recursion Pharmaceuticals（美国，已合并 Exscientia）</div>
+            <span class="org-badge">国外初创 · 细胞表型工厂</span>
+          </div>
+          <div class="org-desc">拥有制药界顶级超算 BioHive-2 与每周产出数百万张细胞显微图像的自动化“表型筛选工厂”及自动化分析化学模块 <strong>RADME</strong>，合并 Exscientia 后进一步打通自动化小分子合成与闭环优化。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">生物大数据自动化生产的“超级重工厂”，用海量的自动化细胞与化学实验硬生生喂出了制药界罕见的工业级数据闭环。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=0OpRptayeyk" target="_blank" rel="noopener">▶ Inside Recursion’s analytical chemistry lab（Recursion 自动化液体处理与质谱分析实验室实拍）</a>
+          </div>
+        </div>
+
+        <div class="org-card" data-cat="startup" data-region="intl">
+          <div class="org-header">
+            <div class="org-name">Atinary Technologies（瑞士/美国）</div>
+            <span class="org-badge">国外初创 · 无代码 SDL 软件</span>
+          </div>
+          <div class="org-desc">由多伦多大学加速联盟核心成员创立的商业公司，主打无代码/低代码自主实验室软件平台（SDLabs），联合 Chemspeed 与 Bruker 在瑞士巴塞尔建有联合演示实验室，帮传统药企和化工巨头把现有设备升级为自主实验室。</div>
+          <div class="org-status"><span class="org-status-label">大白话地位：</span><span class="org-status-text">自主实验室界的“智能大脑软件外挂”，既提供无代码控制中枢，也与顶级自动化硬件厂商联合打造端到端闭环工作站。</span></div>
+          <div class="org-videos">
+            <span class="video-label">代表性影像：</span>
+            <a class="video-link" href="https://www.youtube.com/watch?v=pK27w7Ary0I" target="_blank" rel="noopener">▶ The Atinary x Chemspeed Lab - Accelerating R&amp;D with Self-Driving Labs（巴塞尔联合自主实验室与在线核磁闭环实拍）</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      自主实验室（Self-Driving Laboratory）全景解析报告 · 支持交互式分类筛选与一键视频直达
+    </footer>
+  </main>
+</div>
+
+<script>
+  function filterOrgs(filterType, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const blocks = document.querySelectorAll('.category-block');
+    const cards = document.querySelectorAll('.org-card');
+    const groupTitles = document.querySelectorAll('.group-title');
+
+    if (filterType === 'all') {
+      blocks.forEach(b => b.style.display = 'block');
+      cards.forEach(c => c.style.display = 'block');
+      groupTitles.forEach(g => g.style.display = 'block');
+      return;
+    }
+
+    if (filterType === 'univ' || filterType === 'big' || filterType === 'startup') {
+      blocks.forEach(b => {
+        b.style.display = (b.dataset.cat === filterType) ? 'block' : 'none';
+      });
+      cards.forEach(c => c.style.display = 'block');
+      groupTitles.forEach(g => g.style.display = 'block');
+      return;
+    }
+
+    if (filterType === 'cn' || filterType === 'intl') {
+      blocks.forEach(b => b.style.display = 'block');
+      groupTitles.forEach(g => {
+        g.style.display = (g.dataset.region === filterType) ? 'block' : 'none';
+      });
+      cards.forEach(c => {
+        c.style.display = (c.dataset.region === filterType) ? 'block' : 'none';
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
